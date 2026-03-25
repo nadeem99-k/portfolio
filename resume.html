@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nadeem Ali - Resume</title>
+    <style>
+        /* Modern Resume Styles */
+        :root {
+            --primary-color: #00BFFF;
+            --secondary-color: #FF6B6B;
+            --accent-color: #4CAF50;
+            --text-color: #333;
+            --background-color: #fff;
+            --section-bg: #f8f9fa;
+            --gradient-1: linear-gradient(135deg, #00BFFF, #1E90FF);
+            --gradient-2: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+            --gradient-3: linear-gradient(135deg, #4CAF50, #45B649);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--background-color);
+            padding: 2rem;
+        }
+
+        .resume-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resume-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: var(--gradient-1);
+            margin: -2rem -2rem 2rem -2rem;
+            color: white;
+            border-radius: 15px 15px 50% 50% / 15px 15px 25% 25%;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .contact-info {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--section-bg);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateX(5px);
+        }
+
+        .section:nth-child(2) { border-left-color: var(--primary-color); }
+        .section:nth-child(3) { border-left-color: var(--secondary-color); }
+        .section:nth-child(4) { border-left-color: var(--accent-color); }
+        .section:nth-child(5) { border-left-color: #9C27B0; }
+
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            font-size: 1.2em;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .skill-list li::before {
+            content: "→";
+            color: var(--secondary-color);
+            position: absolute;
+            left: 0;
+        }
+
+        .experience-item {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .experience-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .experience-date {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+
+        .download-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 2rem;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,191,255,0.3);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .download-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,191,255,0.4);
+        }
+
+        @media print {
+            .download-button {
+                display: none;
+            }
+            body {
+                padding: 0;
+            }
+            .resume-container {
+                box-shadow: none;
+            }
+            .section:hover {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            .header {
+                padding: 1.5rem;
+            }
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="resume-container" id="resume">
+        <div class="header">
+            <h1>Nadeem Ali</h1>
+            <div class="contact-info">
+                <p>📍 Khairpure, Gambat | 📱 Contact Available on Request</p>
+                <p>📧 Available on Request | 💻 <a href="https://github.com/nadeem99-k">github.com/nadeem99-k</a></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-user-circle"></i> Professional Summary</h2>
+            <p>A passionate 20-year-old Full Stack Web Developer with expertise in AI Integration and Automation. Dedicated to creating innovative solutions and constantly expanding technical knowledge. Proven ability to learn quickly and adapt to new technologies.</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-laptop-code"></i> Technical Skills</h2>
+            <div class="skill-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-code"></i> Web Development</h3>
+                    <ul class="skill-list">
+                        <li>HTML5, CSS3, JavaScript</li>
+                        <li>Responsive Design</li>
+                        <li>Modern Web Frameworks</li>
+                        <li>Frontend Development</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-database"></i> Backend & Database</h3>
+                    <ul class="skill-list">
+                        <li>Database Management</li>
+                        <li>SQL</li>
+                        <li>API Integration</li>
+                        <li>Server Management</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-plus-circle"></i> Additional Skills</h3>
+                    <ul class="skill-list">
+                        <li>AI Integration</li>
+                        <li>Automation</li>
+                        <li>Problem Solving</li>
+                        <li>Project Management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-project-diagram"></i> Projects</h2>
+            <div class="experience-item">
+                <h3 class="experience-title">Personal Portfolio Website</h3>
+                <p class="experience-date">2024</p>
+                <ul class="skill-list">
+                    <li>Designed and developed a responsive personal portfolio website</li>
+                    <li>Implemented modern UI/UX principles and animations</li>
+                    <li>Integrated dark mode functionality and particle.js effects</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <h3 class="experience-title">Full Stack Development Projects</h3>
+                <p class="experience-date">Ongoing</p>
+                <ul class="skill-list">
+                    <li>Creating web applications with modern technologies</li>
+                    <li>Implementing responsive designs and user-friendly interfaces</li>
+                    <li>Integration of backend services and databases</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+            <div class="experience-item">
+                <h3 class="experience-title">Self-Taught Developer</h3>
+                <p class="experience-date">2023 - Present</p>
+                <ul class="skill-list">
+                    <li>Mastered web development technologies through online resources</li>
+                    <li>Completed various online courses and certifications</li>
+                    <li>Actively participating in coding communities and forums</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-language"></i> Languages</h2>
+            <ul class="skill-list">
+                <li>English - Professional Working Proficiency</li>
+                <li>Urdu - Native Proficiency</li>
+                <li>Sindhi - Native Proficiency</li>
+            </ul>
+        </div>
+    </div>
+
+    <button onclick="downloadPDF()" class="download-button">
+        <i class="fas fa-download"></i> Download Resume
+    </button>
+
+    <script>
+        function downloadPDF() {
+            const element = document.getElementById('resume');
+            const opt = {
+                margin: 1,
+                filename: 'Nadeem_Ali_Resume.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Promise-based download
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html> 
